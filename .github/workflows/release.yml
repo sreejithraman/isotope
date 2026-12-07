@@ -19,6 +19,9 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    # GOOGLE_API_KEY is a secret of the `release` environment, which only main can
+    # use, so a workflow edited on another branch can't read it.
+    environment: release
     permissions:
       contents: write
     steps:
